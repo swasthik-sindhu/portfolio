@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Swasthik — Computer Science & Engineering undergraduate and full-stack and AI builder.">
+  <title>Swasthik — Computer Science &amp; Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("swasthik-theme");
+        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
+      } catch (_) {
+        document.documentElement.dataset.theme = "light";
+      }
+    }());
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8f6;
+      --surface: #ffffff;
+      --surface-soft: #edf0ec;
+      --text: #171b19;
+      --muted: #59625d;
+      --border: #cbd1cc;
+      --accent: #17543d;
+      --accent-soft: #dcece4;
+      --focus: #0757d8;
+      --max: 1120px;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0e1110;
+      --surface: #151918;
+      --surface-soft: #202522;
+      --text: #f2f5f3;
+      --muted: #b1bab5;
+      --border: #3b433f;
+      --accent: #8ad1b6;
+      --accent-soft: #20372f;
+      --focus: #79aaff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    button, input { font: inherit; }
+    button, a, input { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      padding: 8px 12px;
+      background: var(--text);
+      color: var(--bg);
+      transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .container {
+      width: min(calc(100% - 40px), var(--max));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .header-inner {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 650;
+      text-decoration: none;
+    }
+    .monogram {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .brand-name { font-size: 0.95rem; }
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .header-nav a {
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-decoration: none;
+    }
+    .header-nav a:hover { color: var(--text); }
+    .theme-toggle {
+      width: 40px;
+      height: 34px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    main { overflow: hidden; }
+    .hero {
+      padding: 86px 0 74px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      align-items: center;
+      gap: clamp(48px, 8vw, 92px);
+    }
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--accent);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin-bottom: 16px;
+      font-size: clamp(3rem, 8vw, 5.6rem);
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+    }
+    .role {
+      margin-bottom: 22px;
+      color: var(--accent);
+      font-family: "JetBrains Mono", monospace;
+      font-size: clamp(0.88rem, 2vw, 1.02rem);
+      font-weight: 500;
+    }
+    .hero-bio {
+      max-width: 735px;
+      margin-bottom: 30px;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.12rem);
+    }
+    .hero-actions, .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 9px 15px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .button:hover { border-color: var(--muted); }
+    .button-primary {
+      border-color: var(--text);
+      background: var(--text);
+      color: var(--bg);
+    }
+    .button-primary:hover { border-color: var(--text); opacity: 0.88; }
+
+    .portrait-column {
+      width: 100%;
+      max-width: 260px;
+      display: grid;
+      gap: 10px;
+    }
+    .portrait-frame {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      background: var(--surface-soft);
+    }
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      display: none;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+    .portrait-frame.has-image img { display: block; }
+    .portrait-placeholder {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      padding: 24px;
+      color: var(--muted);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      line-height: 1.55;
+      text-align: center;
+    }
+    .portrait-frame.has-image .portrait-placeholder { display: none; }
+
+    .section {
+      padding: 82px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-heading {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 40px;
+      margin-bottom: 42px;
+    }
+    .section-heading h2 {
+      margin-bottom: 0;
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+    }
+    .section-heading p {
+      max-width: 680px;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .timeline {
+      display: grid;
+      border-top: 1px solid var(--border);
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 40px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .timeline-year {
+      color: var(--accent);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .timeline-content h3 {
+      margin-bottom: 8px;
+      font-size: 1.18rem;
+      line-height: 1.35;
+    }
+    .timeline-content p {
+      margin-bottom: 5px;
+      color: var(--muted);
+    }
+    .timeline-content p:last-child { margin-bottom: 0; }
+    .score {
+      color: var(--text);
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 600;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .skill-card {
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+    }
+    .skill-card h3 {
+      margin-bottom: 15px;
+      color: var(--accent);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .tag {
+      padding: 5px 9px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      line-height: 1.45;
+    }
+
+    .project-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .filter-button {
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+    }
+    .filter-button:hover { color: var(--text); border-color: var(--muted); }
+    .filter-button.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      padding: 26px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+    }
+    .project-card[hidden] { display: none; }
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      color: var(--accent);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+    }
+    .project-card h3 {
+      margin-bottom: 12px;
+      font-size: 1.25rem;
+      line-height: 1.25;
+    }
+    .project-description {
+      margin-bottom: 18px;
+      color: var(--muted);
+    }
+    .project-card h4 {
+      margin: 0 0 8px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .project-card .tag-list { margin-bottom: 20px; }
+    .project-highlight {
+      margin: auto 0 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .details-button {
+      align-self: flex-start;
+      margin-top: auto;
+    }
+
+    dialog {
+      width: min(calc(100% - 32px), 720px);
+      max-height: calc(100vh - 48px);
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+    }
+    dialog::backdrop {
+      background: rgba(0, 0, 0, 0.62);
+    }
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 24px 24px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      line-height: 1.25;
+    }
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-family: "JetBrains Mono", monospace;
+    }
+    .modal-body {
+      padding: 24px;
+      color: var(--muted);
+    }
+    .modal-body p:last-child { margin-bottom: 0; }
+    .modal-body ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .modal-body li + li { margin-top: 8px; }
+
+    .site-footer {
+      margin-top: 3rem;
+      padding: 2rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .footer-container {
+      width: 100%;
+      max-width: 1024px;
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+    .footer-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .footer-column {
+      max-width: 384px;
+      text-align: left;
+    }
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      color: var(--text);
+      font-weight: 650;
+    }
+    .footer-brand .monogram {
+      width: 36px;
+      height: 36px;
+    }
+    .footer-note,
+    .footer-column p,
+    .footer-copy {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    .footer-note {
+      max-width: 384px;
+      margin-bottom: 0.5rem;
+    }
+    .footer-copy {
+      margin: 0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+    }
+    .footer-column h2 {
+      margin-bottom: 0;
+      color: var(--accent);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .footer-column:last-child p {
+      max-width: 384px;
+      margin: 0.375rem 0 0;
+    }
+    .footer-contact a {
+      color: var(--muted);
+      font-size: 0.84rem;
+      text-decoration: none;
+    }
+    .footer-contact a:hover {
+      color: var(--text);
+    }
+    .footer-contact {
+      display: grid;
+      gap: 0.25rem;
+      margin-top: 0.375rem;
+    }
+
+    @media (min-width: 640px) {
+      .footer-grid {
+        flex-direction: row;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .container { width: min(calc(100% - 28px), var(--max)); }
+      .header-nav a { display: none; }
+      .hero { padding: 58px 0 54px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .portrait-column { width: min(100%, 260px); }
+      .section { padding: 62px 0; }
+      .section-heading,
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .section-heading { margin-bottom: 32px; }
+      .timeline-item { padding: 24px 0; }
+      .skills-grid,
+      .project-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#about" aria-label="Swasthik home">
+        <span class="monogram" aria-hidden="true">&lt;S/&gt;</span>
+        <span class="brand-name">Swasthik</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle color mode">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="about">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">3rd Year CSE Student · Full-Stack &amp; AI Builder</p>
+          <h1>Swasthik</h1>
+          <p class="hero-bio">I build practical software that solves everyday problems—turning raw ideas into live web platforms, mobile tools, and computer-vision models. From real-time Indian Sign Language recognition to AI-assisted nutrition tracking and rural logistics optimization, I enjoy shipping clean, end-to-end systems that actually work in the real world.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">View Projects</a>
+            <a class="button" href="https://github.com/swasthik-sindhu" target="_blank" rel="noreferrer">GitHub</a>
+            <a class="button" href="https://www.linkedin.com/in/swasthik-sindhu-211b1938b/" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="portrait-column">
+          <div class="portrait-frame" id="portrait-frame">
+            <img id="portrait-image" src="./me.jpeg" alt="Portrait of Swasthik">
+            <div class="portrait-placeholder">Photo unavailable</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">01 / Milestones</p>
+          <div>
+            <h2>Academic Journey</h2>
+            <p>Foundational coursework and academic milestones in computer science, algorithms, and software engineering.</p>
+          </div>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-year">2024 – Present</div>
+            <div class="timeline-content">
+              <h3>B.E. in Computer Science &amp; Engineering</h3>
+              <p>Currently Pursuing — 3rd Year</p>
+              <p>Institution: SDM Institute of Technology (SDMIT), Ujire</p>
+              <p>University: Visvesvaraya Technological University (VTU)</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-year">April 2024</div>
+            <div class="timeline-content">
+              <h3>Pre-University Course (PUC — Class 12)</h3>
+              <p>Board: Karnataka School Examination and Assessment Board (KSEAB)</p>
+              <p>Score: <span class="score">78.66%</span></p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-year">April 2022</div>
+            <div class="timeline-content">
+              <h3>Secondary School Leaving Certificate (SSLC — Class 10)</h3>
+              <p>Board: Karnataka Secondary Education Examination Board (KSEEB)</p>
+              <p>Score: <span class="score">83.84%</span></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">02 / Technical Skills</p>
+          <div>
+            <h2>Technical Skills</h2>
+            <p>Tools used across interface development, backend systems, AI workflows, and deployment.</p>
+          </div>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3>Languages</h3>
+            <ul class="tag-list">
+              <li class="tag">Python</li><li class="tag">Java</li><li class="tag">JavaScript</li><li class="tag">SQL</li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <h3>Frontend &amp; Mobile</h3>
+            <ul class="tag-list">
+              <li class="tag">React</li><li class="tag">React Native (Expo)</li><li class="tag">HTML5</li><li class="tag">CSS3</li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <h3>Backend &amp; Databases</h3>
+            <ul class="tag-list">
+              <li class="tag">Node.js</li><li class="tag">Express</li><li class="tag">Flask</li><li class="tag">REST APIs</li><li class="tag">MongoDB</li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <h3>AI, ML &amp; Tools</h3>
+            <ul class="tag-list">
+              <li class="tag">Gemini API (<code>google-genai</code>)</li><li class="tag">MediaPipe</li><li class="tag">NumPy</li><li class="tag">Git &amp; GitHub</li><li class="tag">Render</li><li class="tag">VS Code</li><li class="tag">Eclipse</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">03 / Featured Projects</p>
+          <div>
+            <h2>Featured Projects</h2>
+            <p>Applied software projects spanning accessibility, nutrition, rural logistics, and service platforms.</p>
+          </div>
+        </div>
+        <div class="project-toolbar" aria-label="Filter projects">
+          <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-button" type="button" data-filter="ai" aria-pressed="false">AI &amp; ML</button>
+          <button class="filter-button" type="button" data-filter="full-stack" aria-pressed="false">Full-Stack</button>
+          <button class="filter-button" type="button" data-filter="systems" aria-pressed="false">Systems &amp; Architecture</button>
+        </div>
+
+        <div class="project-grid" id="project-grid">
+          <article class="project-card" data-category="ai">
+            <div class="project-meta"><span>AI / Computer Vision / Mobile</span><span>01</span></div>
+            <h3>Sign-Bridge AI</h3>
+            <p class="project-description">Real-time Indian Sign Language (ISL) recognition and interactive tutoring platform built to bridge communication gaps for deaf and hard-of-hearing users.</p>
+            <h4>Highlights</h4>
+            <ul class="tag-list">
+              <li class="tag">126-D normalized hand landmarks</li><li class="tag">MediaPipe HandLandmarker</li><li class="tag">PureNumpyISLClassifier</li><li class="tag">Python / Flask</li><li class="tag">Expo / React Native</li><li class="tag">Gemini API SignTutor</li>
+            </ul>
+            <p class="project-highlight">A cross-platform recognition and tutoring system built around a custom NumPy classifier.</p>
+            <button class="button details-button" type="button" data-project="sign">Technical Details</button>
+          </article>
+
+          <article class="project-card" data-category="full-stack">
+            <div class="project-meta"><span>Full-Stack / AI</span><span>02</span></div>
+            <h3>MealMate AI</h3>
+            <p class="project-description">Production-deployed nutrition and meal-planning web application featuring biometric calorie onboarding, meal image recognition, and conversational coaching.</p>
+            <h4>Highlights</h4>
+            <ul class="tag-list">
+              <li class="tag">Mifflin-St Jeor</li><li class="tag">Gemini Vision</li><li class="tag">Multi-turn chat</li><li class="tag">Email &amp; SMS OTP</li><li class="tag">MongoDB</li><li class="tag">Render</li>
+            </ul>
+            <p class="project-highlight">A deployed end-to-end nutrition platform combining biometric calculations, AI meal recognition, and unified authentication.</p>
+            <button class="button details-button" type="button" data-project="meal">Technical Details</button>
+          </article>
+
+          <article class="project-card" data-category="systems">
+            <div class="project-meta"><span>Systems / Optimization</span><span>03</span></div>
+            <h3>Smart Rural Transport and Logistics Optimization</h3>
+            <p class="project-description">Route planning, load consolidation, and scheduling system designed to improve last-mile connectivity and reduce transport inefficiencies in rural regions.</p>
+            <h4>Highlights</h4>
+            <ul class="tag-list">
+              <li class="tag">Multi-stop routes</li><li class="tag">Passenger transit</li><li class="tag">Agricultural logistics</li><li class="tag">Capacity utilization</li><li class="tag">Empty-return reduction</li>
+            </ul>
+            <p class="project-highlight">A route and scheduling model for balancing rural passenger and goods transport capacity.</p>
+            <button class="button details-button" type="button" data-project="rural">Technical Details</button>
+          </article>
+
+          <article class="project-card" data-category="systems">
+            <div class="project-meta"><span>System Architecture &amp; Product Design</span><span>04</span></div>
+            <h3>AutoNex</h3>
+            <p class="project-description">Centralized automotive service discovery and booking platform architecture unifying vehicle repair, washing, and modification providers.</p>
+            <h4>Highlights</h4>
+            <ul class="tag-list">
+              <li class="tag">Multi-role architecture</li><li class="tag">Verified garages</li><li class="tag">Slot scheduling</li><li class="tag">Modular REST APIs</li>
+            </ul>
+            <p class="project-highlight">A service-platform architecture connecting vehicle owners with verified providers through structured booking workflows.</p>
+            <button class="button details-button" type="button" data-project="autonex">Technical Details</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="footer-container footer-grid">
+      <div class="footer-column">
+        <div class="footer-brand">
+          <span class="monogram" aria-hidden="true">&lt;S/&gt;</span>
+          <span>Swasthik</span>
+        </div>
+        <p class="footer-note">Computer Science &amp; Engineering · Open to project collaborations and internships.</p>
+        <p class="footer-copy">© 2026 Swasthik</p>
+      </div>
+
+      <div class="footer-column">
+        <h2>CONTACT</h2>
+        <p>Open for collaboration, hackathons, and project discussions:</p>
+        <div class="footer-contact">
+          <a href="mailto:swasthik0714@gmail.com">swasthik0714@gmail.com</a>
+          <a href="tel:+917975795907">+91 7975795907</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="project-dialog" aria-labelledby="dialog-title">
+    <div class="modal-header">
+      <h2 id="dialog-title">Technical Details</h2>
+      <button class="modal-close" id="dialog-close" type="button" aria-label="Close dialog">×</button>
+    </div>
+    <div class="modal-body" id="dialog-body"></div>
+  </dialog>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var themeToggle = document.getElementById("theme-toggle");
+
+      function applyTheme(theme) {
+        root.dataset.theme = theme;
+        var dark = theme === "dark";
+        themeToggle.textContent = dark ? "☀" : "◐";
+        themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      }
+
+      applyTheme(root.dataset.theme || "light");
+      themeToggle.addEventListener("click", function () {
+        var next = root.dataset.theme === "dark" ? "light" : "dark";
+        applyTheme(next);
+        try { localStorage.setItem("swasthik-theme", next); } catch (_) {}
+      });
+
+      var filterButtons = document.querySelectorAll(".filter-button");
+      var projectCards = document.querySelectorAll(".project-card");
+      filterButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          var filter = button.dataset.filter;
+          filterButtons.forEach(function (item) {
+            var active = item === button;
+            item.classList.toggle("active", active);
+            item.setAttribute("aria-pressed", String(active));
+          });
+          projectCards.forEach(function (card) {
+            card.hidden = filter !== "all" && card.dataset.category !== filter;
+          });
+        });
+      });
+
+      var projectDetails = {
+        sign: {
+          title: "Sign-Bridge AI — Technical Details",
+          body: "<p>Sign-Bridge AI combines MediaPipe hand landmark extraction with a compact custom classifier and a cross-platform tutoring experience.</p><ul><li>MediaPipe HandLandmarker extracts 126-D normalized hand landmarks from live camera frames.</li><li><code>PureNumpyISLClassifier</code> performs inference with NumPy and is served through Python/Flask.</li><li>An Expo/React Native application provides cross-platform camera capture and interactive tutoring.</li><li>Gemini API SignTutor supports guided sign-language learning and feedback.</li></ul>"
+        },
+        meal: {
+          title: "MealMate AI — Technical Details",
+          body: "<p>MealMate AI is a production-deployed full-stack nutrition system with biometric onboarding and AI assistance.</p><ul><li>Mifflin-St Jeor calculations derive calorie and macronutrient targets from user biometrics.</li><li>Gemini Vision recognizes meal photos and estimates nutrition context.</li><li>Multi-turn nutrition chat maintains conversational coaching state.</li><li>Email and SMS OTP authentication is unified and persisted with MongoDB.</li><li>The application is deployed on Render.</li></ul>"
+        },
+        rural: {
+          title: "Smart Rural Transport and Logistics Optimization — Technical Details",
+          body: "<p>The system models rural passenger transit and agricultural/goods logistics as a constrained route-planning problem.</p><ul><li>Optimizes multi-stop routes for passenger and goods movement.</li><li>Consolidates loads and schedules vehicles around local capacity constraints.</li><li>Balances capacity utilization and reduces empty return trips.</li><li>Targets last-mile connectivity and lower transport inefficiencies in rural regions.</li></ul>"
+        },
+        autonex: {
+          title: "AutoNex — Technical Details",
+          body: "<p>AutoNex is a modular platform architecture for automotive service discovery and booking.</p><ul><li>Multi-role flows connect vehicle owners, verified service garages, and platform administrators.</li><li>Vehicle repair, washing, and modification services share a unified catalog and booking model.</li><li>Slot scheduling coordinates service availability and owner appointments.</li><li>Modular REST API contracts separate discovery, provider management, scheduling, and booking concerns.</li></ul>"
+        }
+      };
+
+      var dialog = document.getElementById("project-dialog");
+      var dialogTitle = document.getElementById("dialog-title");
+      var dialogBody = document.getElementById("dialog-body");
+      document.querySelectorAll(".details-button").forEach(function (button) {
+        button.addEventListener("click", function () {
+          var detail = projectDetails[button.dataset.project];
+          dialogTitle.textContent = detail.title;
+          dialogBody.innerHTML = detail.body;
+          dialog.showModal();
+        });
+      });
+      document.getElementById("dialog-close").addEventListener("click", function () {
+        dialog.close();
+      });
+      dialog.addEventListener("click", function (event) {
+        var rect = dialog.getBoundingClientRect();
+        var outside = event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+        if (outside) dialog.close();
+      });
+
+      var portraitFrame = document.getElementById("portrait-frame");
+      var portraitImage = document.getElementById("portrait-image");
+      portraitImage.addEventListener("error", function () {
+        portraitFrame.classList.remove("has-image");
+      });
+      portraitImage.addEventListener("load", function () {
+        portraitFrame.classList.add("has-image");
+      });
+      if (portraitImage.complete && portraitImage.naturalWidth > 0) {
+        portraitFrame.classList.add("has-image");
+      }
+    }());
+  </script>
+</body>
+</html>
